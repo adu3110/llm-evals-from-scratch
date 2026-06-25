@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-evals-from-scratch"
+version = "0.1.0"
+description = "Evaluation harnesses for LLM factuality, retrieval quality, and agent trajectories — no eval framework required"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Aditi Chatterji", email = "aditi@aditichatterji.com" }]
+keywords = ["llm", "evals", "evaluation", "factuality", "rag", "agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "openai>=1.30.0",
+]
+
+[project.scripts]
+llmevals = "evals.run_evals:main"
+
+[project.urls]
+Homepage = "https://github.com/adu3110/llm-evals-from-scratch"
+Repository = "https://github.com/adu3110/llm-evals-from-scratch"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["evals*"]
